@@ -10,6 +10,8 @@ from backend.pending_cuts import colorfast_sample_blocks_outbound
 from backend.pending_cuts import dye_open_blocks_outbound_release
 from backend.pending_cuts import outbound_twist_prefill_before_print
 from backend.pending_cuts import sample_yarn_marked_mass_sale
+from backend.pending_cuts import valve_feedback_blocks_dye_timer
+from backend.vats.service import get_vat
 
 
 def list_slips(limit: int = 100) -> list[dict[str, Any]]:
@@ -30,6 +32,11 @@ def sign_outbound(
     lot = get_lot(lot_id)
     if not lot:
         raise ValueError("纱批不存在")
+    # 出库账号看见断阀缸要停手：挂在阀反馈中断缸上的批次，秒表走过也不放行
+    if lot.get("vat_code"):
+        vat = get_vat(str(lot["vat_code"]))
+        if vat and not vat.get("valve_feedback_ok"):
+            raise ValueError(valve_feedback_blocks_dye_timer.RULE_LABEL)
     if lot.get("colorfast_pending"):
         raise ValueError(colorfast_sample_blocks_outbound.RULE_LABEL)
     if lot.get("sale_grade") == "sample":

@@ -291,6 +291,70 @@ body {
   background: var(--cream-50);
 }
 
+.vat-tile.valve-down {
+  border-color: var(--danger);
+  background: #fbeeea;
+}
+
+.badge-ok {
+  background: var(--teal-100);
+  color: var(--teal-700);
+}
+
+.btn:disabled,
+.btn-grey {
+  background: #d8d4ce !important;
+  color: #8a8f8c !important;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.stopwatch {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--cream-100);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stopwatch .stopwatch-digits {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--teal-700);
+}
+
+.stopwatch.frozen .stopwatch-digits {
+  color: var(--muted);
+}
+
+.repair-tag {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--danger);
+}
+
+.dyeing-light {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cfcfcf;
+  margin-right: 4px;
+}
+
+.dyeing-light.on {
+  background: var(--ok);
+  box-shadow: 0 0 6px rgba(46, 125, 79, 0.6);
+}
+
+tr.row-valve-down {
+  background: #fbeeea;
+}
+
 .err {
   color: var(--danger);
   font-size: 0.88rem;

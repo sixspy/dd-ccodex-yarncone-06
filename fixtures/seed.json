@@ -79,6 +79,23 @@
       ]
     },
     {
+      "lot_code": "yarncone-06",
+      "color_name": "深靛蓝",
+      "fiber_blend": "精梳棉70/涤纶30",
+      "target_twist_cpm": 780.0,
+      "moisture_pct": 6.4,
+      "colorfast_pending": 0,
+      "archived": 0,
+      "sale_grade": "mass",
+      "vat_code": "VAT-C3",
+      "dye_case_closed": 0,
+      "status": "queued",
+      "created_at": "2026-04-16T09:10:00+00:00",
+      "timeline": [
+        {"seq": 1, "event_kind": "intake", "title": "纱批入列", "detail": "深色纱挂 VAT-C3 缸沿待染，阀位灯熄灭待修", "actor": "计划"}
+      ]
+    },
+    {
       "lot_code": "YC-2602-15",
       "color_name": "旧批藏青",
       "fiber_blend": "粘胶80/亚麻20",

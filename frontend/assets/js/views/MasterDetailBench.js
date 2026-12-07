@@ -95,6 +95,16 @@
                 <span class="k">含水</span>
                 <span><span :class="moistureClass(detail.lot.moisture_pct)">{{ detail.lot.moisture_pct }}%</span></span>
                 <span class="k">染缸</span><span>{{ detail.lot.vat_code || '—' }}</span>
+                <span class="k">本缸阀位灯</span>
+                <span v-if="detail.vat">
+                  <span :class="detail.vat.valve_feedback_ok ? 'badge badge-ok' : 'badge badge-warn'">
+                    {{ detail.vat.valve_feedback_ok ? '正常' : '中断（阀断待修）' }}
+                  </span>
+                  灯只认本缸反馈，不借邻缸
+                </span>
+                <span v-else>—</span>
+                <span class="k">染程秒表</span>
+                <span>正式计时 {{ detail.dye_duration_seconds || 0 }} 秒（未开计为 0）</span>
                 <span class="k">络筒闸门</span>
                 <span>{{ detail.winding_gate.allowed ? '可上络筒' : detail.winding_gate.reason }}</span>
               </div>

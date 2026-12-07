@@ -19,6 +19,7 @@ def load_seed(path: Path | None = None) -> dict[str, Any]:
         conn.execute("DELETE FROM dye_timeline")
         conn.execute("DELETE FROM tension_readings")
         conn.execute("DELETE FROM outbound_slips")
+        conn.execute("DELETE FROM dye_timer_runs")
         conn.execute("DELETE FROM yarn_lots")
         conn.execute("DELETE FROM vat_registry")
         for vat in data.get("vats", []):

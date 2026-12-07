@@ -14,7 +14,7 @@ from backend.domain.dye_metrology import (
     upper_lower_skew_pct,
 )
 from backend.tension.service import tension_stats
-from backend.vats.service import get_vat
+from backend.vats.service import dye_duration_for_lot, get_vat
 
 
 STAGE_ORDER = [
@@ -76,6 +76,8 @@ def lot_health_snapshot(lot_id: int) -> dict[str, Any]:
         "tension": tension,
         "vat": vat,
         "blockers": blockers,
+        # 染色时长只汇总正式计时账；断阀未开计（含任何草案秒数）一律为 0
+        "dye_duration_seconds": dye_duration_for_lot(lot_id),
         "meters_label": format_meters_pair(lot.get("upper_meters"), lot.get("lower_meters")),
         "twist_grade": twist_grade(float(lot["target_twist_cpm"])),
         "meter_skew_pct": skew,

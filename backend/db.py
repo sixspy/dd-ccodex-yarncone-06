@@ -56,6 +56,26 @@ CREATE TABLE IF NOT EXISTS vat_registry (
   occupied_since TEXT
 );
 
+CREATE TABLE IF NOT EXISTS dye_timer_runs (
+    id INTEGER PRIMARY KEY,
+    vat_code TEXT NOT NULL,
+    lot_id INTEGER NOT NULL,
+    request_token TEXT,
+    started_at TEXT NOT NULL,
+    stopped_at TEXT,
+    state TEXT NOT NULL DEFAULT 'running',
+    FOREIGN KEY (vat_code) REFERENCES vat_registry(vat_code),
+    FOREIGN KEY (lot_id) REFERENCES yarn_lots(id)
+);
+
+-- 甲写法：每缸至多一条运行态正式计时行，并发双开由库层兜底拒入第二条
+CREATE UNIQUE INDEX IF NOT EXISTS idx_timer_one_running_per_vat
+ON dye_timer_runs(vat_code) WHERE state = 'running';
+
+-- 同一 request_token 重放幂等，不得产生第二条计时行
+CREATE UNIQUE INDEX IF NOT EXISTS idx_timer_request_token
+ON dye_timer_runs(request_token) WHERE request_token IS NOT NULL;
+
 CREATE TABLE IF NOT EXISTS tension_readings (
     id INTEGER PRIMARY KEY,
     lot_id INTEGER NOT NULL,
@@ -80,9 +100,10 @@ CREATE TABLE IF NOT EXISTS outbound_slips (
 
 
 def _connect(path: Path | None = None) -> sqlite3.Connection:
-    conn = sqlite3.connect(path or db_path(), check_same_thread=False)
+    conn = sqlite3.connect(path or db_path(), check_same_thread=False, timeout=5.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys=ON")
+    conn.execute("PRAGMA busy_timeout=5000")
     return conn
 
 
